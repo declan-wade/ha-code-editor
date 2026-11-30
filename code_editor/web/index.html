@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Code Editor</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <button id="toggle-files" class="icon-btn" aria-label="Files" title="Files">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div id="title" class="title"><span id="file-name">No file open</span><span id="dirty" class="dirty" hidden></span></div>
+        <span id="status" class="status" role="status"></span>
+        <button id="save" class="save-btn" disabled>Save</button>
+      </header>
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-head">
+          <span>Files</span>
+          <div>
+            <button id="new-file" class="icon-btn" title="New file" aria-label="New file">
+              <svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6"/></svg>
+            </button>
+            <button id="new-folder" class="icon-btn" title="New folder" aria-label="New folder">
+              <svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3zM12 11v6M9 14h6"/></svg>
+            </button>
+            <button id="refresh" class="icon-btn" title="Refresh" aria-label="Refresh">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="open-files" class="open-files"></div>
+        <nav id="tree" class="tree"></nav>
+      </aside>
+      <div id="scrim" class="scrim"></div>
+      <main id="editor" class="editor"></main>
+      <div id="keybar" class="keybar" role="toolbar" aria-label="Editing keys">
+        <button data-cmd="indent" title="Indent">Tab</button>
+        <button data-cmd="dedent" title="Outdent">&#8676;</button>
+        <button data-cmd="comment" title="Toggle comment">#</button>
+        <button data-cmd="undo" title="Undo">&#8630;</button>
+        <button data-cmd="redo" title="Redo">&#8631;</button>
+        <button data-cmd="find" title="Find">Find</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
