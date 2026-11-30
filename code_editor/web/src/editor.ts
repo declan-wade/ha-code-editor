@@ -13,7 +13,6 @@ import {
 import { searchKeymap, highlightSelectionMatches } from "@codemirror/search";
 import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { highlightStyle } from "./highlight";
-import { wrapIndent } from "./wrapIndent";
 
 // Colours come from CSS variables in style.css so light/dark follows the
 // system setting. Defined as an editor theme so it outranks the base theme.
@@ -62,8 +61,6 @@ export function baseExtensions(onSave: () => void, onChange: () => void): Extens
     crosshairCursor(),
     highlightActiveLine(),
     highlightSelectionMatches(),
-    EditorView.lineWrapping,
-    wrapIndent,
     theme,
     keymap.of([
       { key: "Mod-s", run: () => { onSave(); return true; }, preventDefault: true },

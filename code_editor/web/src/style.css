@@ -9,7 +9,9 @@
   --accent-fg: #ffffff;
   --error: #cf222e;
   --selection: #b6dcfe;
-  --active-line: #f6f8fa;
+  /* Translucent: the active line is drawn above the selection layer, so an
+     opaque colour would hide the selection on the cursor's line. */
+  --active-line: rgb(0 0 0 / 0.035);
 
   --tok-keyword: #8250df;
   --tok-property: #0550ae;
@@ -40,8 +42,8 @@
     --accent: #03a9f4;
     --accent-fg: #ffffff;
     --error: #ff7b72;
-    --selection: #264f78;
-    --active-line: #232325;
+    --selection: #2f5f94;
+    --active-line: rgb(255 255 255 / 0.04);
 
     --tok-keyword: #d2a8ff;
     --tok-property: #79c0ff;

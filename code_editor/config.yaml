@@ -1,5 +1,5 @@
 name: Code Editor
-version: "0.1.0"
+version: "0.1.1"
 slug: code_editor
 description: Lightweight, mobile-friendly code editor for your Home Assistant configuration
 url: https://github.com/declan-wade/ha-code-editor
