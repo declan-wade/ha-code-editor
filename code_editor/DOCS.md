@@ -17,6 +17,9 @@ the sidebar through ingress. Built on CodeMirror 6.
 
 - `hidden`: names hidden from the file list (matched against each file or
   folder name, at any depth).
+- `font_size`: editor font size in pixels (8 to 32). Leave it unset to use
+  the default: 14 on desktop, 16 on touch devices. On iPhone and iPad, a
+  size below 16 makes the page zoom in when the editor gets focus.
 
 ## Access
 

@@ -1,5 +1,5 @@
 name: Code Editor
-version: "0.1.1"
+version: "0.1.2"
 slug: code_editor
 description: Lightweight, mobile-friendly code editor for your Home Assistant configuration
 url: https://github.com/declan-wade/ha-code-editor
@@ -24,3 +24,4 @@ options:
 schema:
   hidden:
     - str
+  font_size: int(8,32)?

@@ -19,6 +19,7 @@ func main() {
 	www := flag.String("www", "./www", "directory holding the built frontend")
 	listen := flag.String("listen", ":8099", "listen address")
 	hidden := flag.String("hidden", ".git,__pycache__", "comma-separated names hidden from the file tree")
+	fontSize := flag.Int("font-size", 0, "editor font size in px (0 uses the frontend default)")
 	ingressOnly := flag.Bool("ingress-only", false, "reject requests that do not come from the Supervisor ingress proxy")
 	flag.Parse()
 
@@ -28,7 +29,7 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
-	api := &API{fs: fs}
+	api := &API{fs: fs, settings: Settings{FontSize: *fontSize}}
 	api.Register(mux)
 	mux.Handle("/", staticHandler(*www))
 

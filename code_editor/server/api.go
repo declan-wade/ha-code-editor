@@ -10,7 +10,14 @@ import (
 )
 
 type API struct {
-	fs *FileStore
+	fs       *FileStore
+	settings Settings
+}
+
+// Settings are add-on options the frontend needs. Zero values mean "use the
+// frontend default".
+type Settings struct {
+	FontSize int `json:"fontSize,omitempty"`
 }
 
 // Register mounts the API. All paths are relative to the config root and
@@ -20,11 +27,17 @@ type API struct {
 //	GET  /api/file?path=f       read a file
 //	PUT  /api/file?path=f       save {content, version}
 //	POST /api/create?path=p     create {dir: bool}
+//	GET  /api/settings          editor settings from the add-on options
 func (a *API) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/list", a.list)
 	mux.HandleFunc("GET /api/file", a.read)
 	mux.HandleFunc("PUT /api/file", a.write)
 	mux.HandleFunc("POST /api/create", a.create)
+	mux.HandleFunc("GET /api/settings", a.getSettings)
+}
+
+func (a *API) getSettings(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, a.settings)
 }
 
 func (a *API) list(w http.ResponseWriter, r *http.Request) {
