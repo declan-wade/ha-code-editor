@@ -14,6 +14,10 @@ export interface FileContent {
   version: string; // opaque; mtime in ns, too large for a JS number
 }
 
+export interface Settings {
+  fontSize?: number; // px; absent means use the stylesheet default
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -30,6 +34,7 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
 const q = (path: string) => `?path=${encodeURIComponent(path)}`;
 
 export const api = {
+  settings: () => call<Settings>("api/settings"),
   list: (path: string) => call<Entry[]>(`api/list${q(path)}`),
   read: (path: string) => call<FileContent>(`api/file${q(path)}`),
   save: (path: string, content: string, version: string) =>

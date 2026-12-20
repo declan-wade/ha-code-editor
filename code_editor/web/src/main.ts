@@ -244,8 +244,20 @@ if (vv) {
 
 // ---- start ---------------------------------------------------------------
 
+// Font size from the add-on options overrides the stylesheet default
+// (including the 16px touch default). Failure just keeps the default.
+async function applySettings() {
+  try {
+    const s = await api.settings();
+    if (s.fontSize) {
+      document.documentElement.style.setProperty("--editor-font-size", `${s.fontSize}px`);
+      view.requestMeasure();
+    }
+  } catch { /* keep defaults */ }
+}
+
 void (async () => {
-  await tree.refresh();
+  await Promise.all([applySettings(), tree.refresh()]);
   let last: string | null = null;
   try { last = localStorage.getItem(LAST_KEY); } catch { /* storage unavailable */ }
   if (last) await open(last);

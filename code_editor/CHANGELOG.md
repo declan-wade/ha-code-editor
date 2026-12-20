@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- New `font_size` option sets the editor font size in pixels.
+
 ## 0.1.1
 
 - Selection is now visible on the cursor's line (the active-line highlight
